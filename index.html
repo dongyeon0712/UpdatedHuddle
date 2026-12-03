@@ -1135,7 +1135,7 @@ function scrGameday(){S.imhere=true;
  foot:btn('p','L','Play the game','go','connect','','w')}}
 const TEAM=['priya','leo','kenji'];
 function scrConnect(){const n=TEAM.filter(p=>S.conn[p]).length;
- return {html:`${topbar(closeB(),bd('neu','Team Blue · Court 4'))}<div class="h30">Tap each other's phones to connect</div><div class="sub" style="margin-top:8px">${n?`${n} of ${TEAM.length} connected. Find them in Crew.`:'Hold your phone close to a teammate\'s phone.'}</div>
+ return {html:`${topbar(closeB(),bd('neu','Team Blue · Court 4'))}<div class="h30">Connect with your teammates</div><div class="sub" style="margin-top:8px">${n?`${n} of ${TEAM.length} connected. Find them in Crew.`:'Hold your phone close to a teammate\'s phone.'}</div>
  <div class="card" style="padding:4px 16px;margin-top:20px">${TEAM.map(p=>`<div class="brow" style="align-items:center;min-height:76px">${av(p,48)}<div style="flex:1;min-width:0"><div class="s16">${P[p].f}</div><div class="cap">${S.conn[p]?'Connected':P[p].nw?'New here':'On your team'}</div></div>${S.conn[p]?btn('s','S','Message','go','chat:'+p,'chat'):btn('p','S','Connect','tapconn',p)}</div>`).join('')}</div>
  <div class="cap" style="text-align:center;margin-top:12px">Demo: press "Connect" to simulate a phone tap.</div>`,
  foot:btn('p','L','Done playing the game','saveafter','','','w')}}
