@@ -699,7 +699,7 @@ body{background:#141821;color:#fff}
 .phone .tab.on{background:#89f5a01f;color:var(--hd-mint);box-shadow:none}
 /* Brand moments */
 .phone .intro{background:#1f2430}
-.phone .intro .hero :is(.hc,.ping,.hub,.rcard){--pt:#1f2430;--ps:#626975;color:#1f2430}
+.phone .intro .hero :is(.hc,.ping,.hub,.rcard,.ff.back){--pt:#1f2430;--ps:#626975;color:#1f2430}
 .phone .rr{border-color:#89f5a059}.phone .rlab{color:var(--hd-mist)}
 .phone .tagline{position:absolute;left:0;right:0;top:calc(var(--top) + 46px);padding:0 20px;color:var(--hd-mint);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-align:left}
 </style>
@@ -800,7 +800,7 @@ const P={
  leo:{ph:'assets/avatar-leo.jpg',n:'Avishkar',f:'Avishkar',i:'A',c:'#C9B6E4',nw:1,ask:'Film photography',sp:['Climbing','Soccer']},kenji:{ph:'assets/avatar-kenji.jpg',n:'Jane',f:'Jane',i:'J',c:'#A8D5B0',ask:'The best ramen in Seattle',sp:['Climbing','Tennis']},
  ana:{n:'Ana Ruiz',f:'Ana',i:'AR',c:'#A9C8F0',ask:'Salsa nights',sp:['Climbing','Volleyball']},rosa:{n:'Rosa Diaz',f:'Rosa',i:'RD',c:'#FFC24B'},dev:{n:'Dev Patel',f:'Dev',i:'DP',c:'#A8D5B0'},
  raj:{n:'Raj Iyer',f:'Raj',i:'RI',c:'#FFC24B'},mei:{n:'Mei Lin',f:'Mei',i:'ML',c:'#A9C8F0'},tom:{n:'Tom Becker',f:'Tom',i:'TB',c:'#C9B6E4'},nia:{n:'Nia Brooks',f:'Nia',i:'NB',c:'#FF9C82'},alex:{n:'Alex Kim',f:'Alex',i:'AK',c:'#A8D5B0'},lena:{n:'Lena Wolf',f:'Lena',i:'LW',c:'#F3D27A'},
- jordan:{n:'Jordan Lee',f:'Jordan',i:'JL',c:'#C9B6E4'},sam:{n:'Sam Okafor',f:'Sam',i:'SO',c:'#FF9C82'},rahul:{n:'Rahul Menon',f:'Rahul',i:'RM',c:'#FFC24B'},stella:{n:'Stella Tran',f:'Stella',i:'ST',c:'#A9C8F0'}
+ jordan:{n:'Jordan Lee',f:'Jordan',i:'JL',c:'#C9B6E4'},sam:{ph:'assets/avatar-sam.jpg',n:'Sam Okafor',f:'Sam',i:'SO',c:'#FF9C82'},rahul:{n:'Rahul Menon',f:'Rahul',i:'RM',c:'#FFC24B'},stella:{n:'Stella Tran',f:'Stella',i:'ST',c:'#A9C8F0'}
 };
 const G={
  climb:{id:'climb',t:'Social Climb',sp:'Climbing',day:'Tuesday',time:'7 PM',end:'9 PM',place:'Interbay',venue:'Vertical World, Interbay',addr:'2501 21st Ave W',dist:4.3,travel:'35 min by bus',host:'maya',vibe:'casual',price:0,gear:['neu','bag','Rent gear $8'],going:['priya','leo','kenji','ana','sam'],n:8,spots:2,rec:'Every Tuesday',
@@ -890,8 +890,7 @@ function introHero(i){
  if(i===1)return `<div class="hc rise" style="width:300px;left:calc(50% - 150px);top:20px;padding:16px;box-shadow:0 20px 44px rgba(14,17,22,.12)"><div style="display:flex;align-items:center;gap:12px">${av('maya',48,1)}<div style="flex:1"><div class="s16">Hosted by Maya</div><div class="cap" style="font-size:12px">At the front desk</div></div><span class="wave">${ic('hand',22,1.8)}</span></div></div>
  <div class="ping" style="left:calc(50% - 120px);top:118px">${av('stella',28)}<span><b>Stella</b> checked in</span><span class="pdot"></span></div>
  <div class="flip2" style="left:calc(50% - 130px);top:178px"><div class="fi"><div class="ff front">${ic('shuffle',26,1.7)}<span>Shuffling partners</span></div><div class="ff back"><div style="display:flex;align-items:center;gap:12px">${av('priya',48)}<div><div class="s16">You're with Tiana</div><div class="cap" style="font-size:12px">Court 4 · also her first time</div></div></div></div></div></div>`;
- return `<div class="ring" style="left:calc(50% - 128px);top:10px">${[['priya',0],['leo',60],['kenji',120],['ana',180],['maya',240],['sam',300]].map(([p,a],k)=>`<span class="orb" style="--a:${a}deg;animation-delay:${.08*k}s">${av(p,44,p==='maya')}</span>`).join('')}<div class="hub"><div class="cap" style="font-size:12px">Social Climb</div><div class="s16">Every Tuesday</div>${morph('Play again',"You're in",1.5)}</div></div>
- <div class="tag drop" style="right:26px;top:4px">6 regulars</div>`;
+ return `<div class="ring" style="left:calc(50% - 128px);top:10px">${[['priya',0],['leo',72],['kenji',144],['stella',216],['sam',288]].map(([p,a],k)=>`<span class="orb" style="--a:${a}deg;animation-delay:${.08*k}s">${av(p,44,p==='maya')}</span>`).join('')}<div class="hub"><div class="cap" style="font-size:12px">Social Climb</div><div class="s16">Every Tuesday</div>${morph('Play again',"You're in",1.5)}</div></div>`;
 }
 const INTRO=[['Find a game near you','Casual sports around campus, at times that work for you.'],['Never walk in alone','A host says hi and pairs you up when you arrive.'],['Turn strangers into teammates','Play again with the people you meet, every week.']];
 const INAT=[384,272,292];
