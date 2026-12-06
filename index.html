@@ -1134,7 +1134,7 @@ function shufSheet(id){const g=G[id],r=pairResult(g),done=S.shufDone===id,pool=g
  const stage=done?`<div class="rev">${r.k==='teams'?`<div class="tbig" style="background:${r.team[1]}">${ic('users',30,2)}</div>`:`<div style="position:relative;display:inline-block">${av(r.who,72)}</div>`}<div class="h24" style="margin-top:14px">${r.title}</div><div class="sub" style="margin-top:6px;max-width:290px;margin-left:auto;margin-right:auto">${r.sub}${r.k==='teams'?` · grab an ${r.team[0].toLowerCase()} bib`:''}</div></div>`
   :`<div class="rev"><div class="spin">${pool.map((p,i)=>`<span style="animation-delay:${i*90}ms">${av(p,44)}</span>`).join('')}</div><div class="s16" style="margin-top:18px">Shuffling ${fmt(g)==='teams'?'teams':fmt(g)==='pods'?'pods':'partners'}…</div><div class="cap" style="margin-top:4px">${g.going.length+3} people checked in</div></div>`;
  return `<div style="text-align:center;font-size:13px;font-weight:600;color:#7A808C;letter-spacing:.3px">${g.live?'HAPPENING NOW':S.checkin===id?"YOU'RE CHECKED IN":'GAME DAY PREVIEW'}</div><div class="revbox">${stage}</div>
- <div style="margin-top:12px">${done?(g.live?btn('p','L','Directions','sheet','dir:'+id,'nav','w'):btn('p','L','Got it','shufok',id,'','w')):btn('s','L','Shuffling…','noop','','','w" disabled style="opacity:.5')}</div>`}
+ <div style="margin-top:12px">${done?(g.live?btn('p','L',"I'm here",'liveci',id,'hand','w'):btn('p','L','Got it','shufok',id,'','w')):btn('s','L','Shuffling…','noop','','','w" disabled style="opacity:.5')}</div>`}
 function runShuffle(id){S.shufDone=null;setTimeout(()=>{if(S.sheet==='shuf:'+id){S.shufDone=id;render()}},1500)}
 
 function scrGame(id){const g=G[id],h=P[g.host],st=gstate(g),c=SP[g.sp].c;
@@ -1391,6 +1391,7 @@ function doJoin(id){const g=G[id];
 function act(a,v,el){
  switch(a){
  case 'go':if(v==='gameday'&&S.story<3)S.story=3;if(v==='lock')S.story=3;go(v);break;
+ case 'liveci':S.sheet=null;go('gameday');break;
  case 'back':back();break;
  case 'home':setTab('play');break;
  case 'tab':setTab(v);break;
