@@ -245,7 +245,8 @@ input{font:inherit}
 .rpin{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#0E1116;border:3px solid #F3F4F6;box-shadow:0 6px 14px rgba(14,17,22,.12);animation:pinpop .4s cubic-bezier(.3,.7,.4,1.6) both}
 @keyframes pinpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 .rcard{position:absolute;width:280px;white-space:nowrap;height:64px;border-radius:18px;background:#fff;border:1px solid rgba(14,17,22,.06);box-shadow:0 18px 40px rgba(14,17,22,.14);display:flex;align-items:center;gap:10px;padding:0 12px;animation:up .45s cubic-bezier(.3,.7,.4,1.3) 1.3s both}
-.rcard .morph{width:96px}
+.rcard .morph{width:100px;flex:none}
+.rcard{width:312px;margin-left:-16px}
 .pri{position:absolute;animation:prise .55s cubic-bezier(.3,.7,.4,1.25) 1.2s both}
 @keyframes prise{from{opacity:0;transform:translateY(46px) scale(.92)}to{opacity:1;transform:none}}
 .pri .warm{transform-origin:104px 124px;transform-box:view-box;animation:arm .9s ease-in-out 1.75s 2}
