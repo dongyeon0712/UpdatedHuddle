@@ -747,7 +747,7 @@ body{background:#141821;color:#fff}
 @media(min-width:481px){
 .stage{flex-direction:column;justify-content:flex-start;gap:28px;padding:14px 16px 20px}
 .side{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;flex:none;text-align:center}
-.side h1 .brand-logo{display:block;height:28px;width:auto}
+.side h1{display:none}
 .side p,.side .tip{display:none}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;max-width:100%}
 .jump button{flex:none;white-space:nowrap;padding:7px 14px;border-radius:999px}
@@ -1192,9 +1192,8 @@ function scrGameday(){S.imhere=true;
  foot:btn('p','L','Play the game','go','connect','','w')}}
 const TEAM=['priya','leo','kenji'];
 function scrConnect(){const n=TEAM.filter(p=>S.conn[p]).length;
- return {html:`${topbar(closeB(),bd('neu','Team Blue · Court 4'))}<div class="h30">Connect with your teammates</div><div class="sub" style="margin-top:8px">${n?`${n} of ${TEAM.length} connected. Find them in Crew.`:'Hold your phone close to a teammate\'s phone.'}</div>
- <div class="card" style="padding:4px 16px;margin-top:20px">${TEAM.map(p=>`<div class="brow" style="align-items:center;min-height:76px">${av(p,48)}<div style="flex:1;min-width:0"><div class="s16">${P[p].f}</div><div class="cap">${S.conn[p]?'Connected':P[p].nw?'New here':'On your team'}</div></div>${S.conn[p]?btn('s','S','Message','go','chat:'+p,'chat'):btn('p','S','Connect','tapconn',p)}</div>`).join('')}</div>
- <div class="cap" style="text-align:center;margin-top:12px">Demo: press "Connect" to simulate a phone tap.</div>`,
+ return {html:`${topbar(closeB(),bd('neu','Team Blue · Court 4').replace('class=','style="background:#2563EB;color:#fff" class='))}<div class="h30">Connect with your teammates</div>${n?`<div class="sub" style="margin-top:8px">${n} of ${TEAM.length} connected. Find them in Crew.</div>`:''}
+ <div class="card" style="padding:4px 16px;margin-top:20px">${TEAM.map(p=>`<div class="brow" style="align-items:center;min-height:76px">${av(p,48)}<div style="flex:1;min-width:0"><div class="s16">${P[p].f}</div><div class="cap">${S.conn[p]?'Connected':P[p].nw?'New here':'On your team'}</div></div>${S.conn[p]?btn('s','S','Message','go','chat:'+p,'chat'):btn('p','S','Connect','tapconn',p)}</div>`).join('')}</div>`,
  foot:btn('p','L','Done playing the game','saveafter','','','w')}}
 
 /* ---------- tabs ---------- */
@@ -1312,7 +1311,7 @@ function scrYou(){const o=S.ob,h=hist(),sp=o.sports.length?o.sports:['Basketball
  <div class="quote"><div class="cap">Ask me about</div><div class="s15" style="margin-top:2px">${o.ask||'Learning to make dumplings'}</div></div>
  ${k.length?`<div class="bds" style="margin-top:12px">${k.map(x=>bd('soc',x,'sparkle')).join('')}</div>`:''}
  <div class="cap" style="margin-top:12px;display:flex;gap:6px;align-items:center">${ic('eye',14)}This is what people in your games see</div></div>`;
- b+=sec2('Your numbers')+`<div class="stats">${[[h.games,'Games'],[Object.keys(h.met).length,'People met'],[h.hours,'Hours played']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><div class="cap" style="margin:10px 4px 0">Most friendships take about 50 hours together. Every game counts.</div>`;
+ b+=sec2('Your stats')+`<div class="stats">${[[h.games,'Games'],[Object.keys(h.met).length,'People met'],[h.hours,'Hours played']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><div class="cap" style="margin:10px 4px 0">Most friendships take about 50 hours together. Every game counts.</div>`;
  b+=sec2('Seattle passport','Collect a badge for every new sport and social meetup.')+`<div class="card" style="padding:16px"><div class="row-b"><span class="s15">${done} of 12 badges</span><span class="cap" style="display:flex;gap:8px;align-items:center">Winter goal: 3 sports ${goalSegs(tried)}</span></div>
  <div class="pp pp-sports">Sports</div><div class="bdgs">${STAMPS.sports.map(x=>stamp(x[0],x[1],x[2])).join('')}</div>
  <div class="pp pp-social">Social</div><div class="bdgs">${STAMPS.spots.map(x=>stamp(x[0],x[1],x[2])).join('')}</div>
