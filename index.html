@@ -887,7 +887,7 @@ mk('trail','Discovery Park trail run','Running','Sunday','8 AM','Discovery Park'
 Object.values(G).forEach(g=>{g.tags=g.tags||[];g.live=g.live||0});G.pickle.tags=['beginner'];
 const pubG=()=>Object.values(G).filter(g=>!g.priv);
 const dl=g=>mi(g.dist);
-const START={conn:{},sc:'intro',ii:0,stack:[],tab:'play',story:1,promise:false,again:false,lives:{},allWeek:false,chip:'All',loc:{place:'U District',min:30},locTmp:null,notify:false,invited:{},packed:{},joinedOther:{},sheet:null,unread:true,people:false,inviteDone:false,mg:'Upcoming',q:'',imhere:false,flip:false,
+const START={conn:{},sc:'intro',ii:0,stack:[],tab:'play',story:1,promise:false,again:false,lives:{},allWeek:false,chip:'All',loc:{place:'U District',min:30},locTmp:null,notify:false,invited:{},packed:{},joinedOther:{},sheet:null,unread:true,people:false,inviteDone:false,accepted:false,mg:'Upcoming',q:'',imhere:false,flip:false,
  ob:{sports:[],vibe:null,times:[],anyTime:false,campus:'University of Washington',home:null,min:null,locOn:false,newSp:{},moved:false,ask:''},after:{again:true,food:false,keep:true,ig:false},code:'',ff:false,hold:{},buddy:null,crewAdd:{},shareLoc:false,bus:false,poll:{v:[['priya','leo'],['kenji'],[]],mine:null,locked:false},planTmp:{sp:null,t:[]},chats:null,readc:{},pwTmp:null,typing:null,draft:'',ri:{},soon:null,checkin:null,checked:{},pair:{},pairTmp:{mode:null,who:null,link:false},shufDone:null};
 let S=JSON.parse(JSON.stringify(START));
 const view=document.getElementById('view');
@@ -1065,7 +1065,7 @@ function tryNew(){const n=NEWSP.find(x=>!S.ob.sports.includes(x[0])&&!stampDone(
 function soonCard(g){const h=P[g.host],done=S.checked[g.id],r=done?pairResult(g):null;
  return `<div class="card tap" style="padding:14px" data-a="open" data-v="${g.id}"><div style="display:flex;gap:14px;align-items:center">${tile(g)}<div style="flex:1;min-width:0"><div class="s16">${g.t}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.f} hosts · ${g.place}</div></div><span class="pill co" style="position:static">${done?'Checked in':'Starts in 40 min'}</span></div>
  ${done?`<div class="pres">${r.k==='teams'?`<span class="tdot" style="background:${r.team[1]}"></span>`:av(r.who,32)}<div style="flex:1;min-width:0"><div class="s15">${r.title}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.sub}</div></div></div>`:`<div style="margin-top:14px">${btn('p','L',"I'm here",'checkin',g.id,'hand','w')}</div>`}</div>`}
-function scrPlay(){const st=S.story,o=S.ob,all=pubG().filter(g=>chipOk(g.sp)&&inRange(g));
+function scrPlay(){const st=S.story,o=S.ob,inv=S.accepted&&S.joinedOther.run,all=pubG().filter(g=>chipOk(g.sp)&&inRange(g)&&!(inv&&g.id==='run'));
  const showF=chipOk('Basketball')&&inRange(G.climb);
  const live=(st===1||st===4)?all.filter(g=>g.live):[];
  const tonight=all.filter(g=>g.day==='Tonight');
@@ -1083,6 +1083,7 @@ function scrPlay(){const st=S.story,o=S.ob,all=pubG().filter(g=>chipOk(g.sp)&&in
  const nn=none?(S.chip!=='All'?`No ${S.chip.toLowerCase()} nearby?`:`Nothing within ${S.loc.min} min?`):"Didn't find your game?";
  return {tabs:1,html:`<div class="row-b" style="align-items:flex-start"><div><div class="h24">Evening, Stella</div><button class="locp" data-a="sheet" data-v="loc">${ic('pin',16,2)}<b>${S.loc.place}</b><span>· within ${S.loc.min} min</span>${ic('chevD',16,2)}</button></div><div style="display:flex;gap:8px">${chatIds().length?ibtn('chat','go','chats',unreadChats()):''}${ibtn('bell','go','notifs',S.unread)}</div></div>${chips}
  ${S.soon&&S.joinedOther[S.soon]&&G[S.soon]&&!(st===3&&S.imhere)?`<div class="h20 sec">Starting soon</div>${soonCard(G[S.soon])}`:''}
+ ${inv?`<div class="h20 sec">You're going</div><div class="cap" style="margin:-6px 0 12px">You accepted Tiana's invite</div>${mcard(G.run).replace('<div class="card','<div style="width:100%" class="card')}`:''}
  ${st===4&&!S.inviteDone?`<div class="card tap" style="padding:14px;margin-top:20px;display:flex;gap:12px;align-items:center" data-a="tab" data-v="people">${av('priya',44)}<div style="flex:1;min-width:0"><div class="s15">Tiana invited you</div><div class="cap">Run Club · Saturday 9 AM</div></div>${btn('p','S','See invite','tab','people')}</div>`:''}
  ${showF?`<div class="h20 sec">${T}</div>${reason}${fcard()}`:''}
  ${live.length?`<div class="h20 sec" style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:4px;background:#FF5A36;animation:pulse 1.6s infinite"></span>Happening now</div>${live.length>1?car(live.map(g=>liveCard(g,306))):liveCard(live[0])}`:''}
@@ -1467,7 +1468,7 @@ function act(a,v,el){
  case 'mg':S.mg=v;render();break;
  case 'allweek':S.allWeek=!S.allWeek;render();break;
  case 'pack':S.packed[v]=!S.packed[v];render();break;
- case 'invite':S.inviteDone=true;if(v==='yes'){S.joinedOther.run=true;render();toast("You're in for Run Club.")}else render();break;
+ case 'invite':S.inviteDone=true;if(v==='yes'){S.accepted=true;S.joinedOther.run=true;render();toast("You're in for Run Club.")}else render();break;
  case 'pinvite':S.invited[v]=true;render();toast(`Invite sent to ${P[v].f}`);break;
  case 'doinvite':{const [p,g]=v.split('|');S.invited[p]=true;S.sheet=null;render();toast(`Invited ${P[p].f} to ${G[g].t}`);break}
  case 'locnow':S.locTmp.place='here';delete S.locTmp.q;render();break;
