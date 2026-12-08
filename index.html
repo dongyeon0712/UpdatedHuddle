@@ -17,7 +17,7 @@
    PICTURE the phone itself, every screen a real product screen
    COLOUR cool gray ground, white cards, ink, black actions, sport colours as small fields
    TYPE Inter (Inter Display where installed) for everything
-   LAYOUT laptop: phone centred with a slim jump list beside it; phone: the app fills the screen */
+   LAYOUT laptop: phone centred with a row of jump tabs above it; phone: the app fills the screen */
 :root{color-scheme:light dark;--page:light-dark(#DDE0E5,#15171B);--pageInk:light-dark(#1d2026,#E8EAEE);--pageSec:light-dark(#4b5160,#A5ABB6);--pagePanel:light-dark(#ffffffcc,#1f2228)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -741,6 +741,17 @@ body{background:#141821;color:#fff}
 .phone .ghead.gp-safety{color:#082F49!important;background:#BAE6FD!important}
 .phone .ghead.gp-demo,.phone .ghead.gp-today{color:#451A03!important;background:#FDE68A!important}
 .phone .ghead.gp-earlier{color:#500724!important;background:#FBCFE8!important}
+</style>
+<style id="topnav">
+/* Desktop: navigation tabs across the top, phone centred below */
+@media(min-width:481px){
+.stage{flex-direction:column;justify-content:flex-start;gap:28px;padding:14px 16px 20px}
+.side{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;flex:none;text-align:center}
+.side h1 .brand-logo{display:block;height:28px;width:auto}
+.side p,.side .tip{display:none}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;max-width:100%}
+.jump button{flex:none;white-space:nowrap;padding:7px 14px;border-radius:999px}
+}
 </style>
 </head>
 <body>
@@ -1488,8 +1499,8 @@ view.addEventListener('input',e=>{if(e.target.id==='ask'){S.ob.ask=e.target.valu
 view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='em')go('code')});
 document.getElementById('jump').innerHTML=[['Intro','intro'],['Sign up','signin'],['Setup','ob1'],['Play','play'],['Game page','game'],['Game day','lock'],['Connect','connect'],['Games','games'],['Crew','people'],['6 weeks later','ff'],['Search','search'],['You','you']].map(j=>`<button data-a="jump" data-v="${j[1]}">${j[0]}</button>`).join('');
 const phone=document.getElementById('phone'),wrap=document.getElementById('wrap');
-function fit(){if(innerWidth<=480){phone.style.transform='';wrap.style.width='';wrap.style.height='';return}const s=Math.min(1,(innerHeight-48)/844);wrap.style.width=390*s+'px';wrap.style.height=844*s+'px';phone.style.transformOrigin='top left';phone.style.transform=`scale(${s})`}
-addEventListener('resize',fit);fit();
+function fit(){if(innerWidth<=480){phone.style.transform='';wrap.style.width='';wrap.style.height='';return}const side=document.querySelector('.side'),top=side.offsetHeight?side.offsetHeight+28:0;const s=Math.min(1,(innerHeight-top-48)/844,(innerWidth-48)/390);wrap.style.width=390*s+'px';wrap.style.height=844*s+'px';phone.style.transformOrigin='top left';phone.style.transform=`scale(${s})`}
+addEventListener('resize',fit);addEventListener('load',fit);fit();
 window.H={get S(){return S},set S(v){S=v},render,go,setTab,act,jump};
 render();
 }
