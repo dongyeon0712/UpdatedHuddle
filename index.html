@@ -888,7 +888,7 @@ mk('trail','Discovery Park trail run','Running','Sunday','8 AM','Discovery Park'
 Object.values(G).forEach(g=>{g.tags=g.tags||[];g.live=g.live||0});G.pickle.tags=['beginner'];
 const pubG=()=>Object.values(G).filter(g=>!g.priv);
 const dl=g=>mi(g.dist);
-const START={conn:{},sc:'intro',ii:0,stack:[],tab:'play',story:1,promise:false,again:false,lives:{},allWeek:false,chip:'All',loc:{place:'U District',min:30},locTmp:null,notify:false,invited:{},packed:{},joinedOther:{},sheet:null,unread:true,people:false,inviteDone:false,accepted:false,mg:'Upcoming',q:'',imhere:false,flip:false,
+const START={conn:{},finished:{},sc:'intro',ii:0,stack:[],tab:'play',story:1,promise:false,again:false,lives:{},allWeek:false,chip:'All',loc:{place:'U District',min:30},locTmp:null,notify:false,invited:{},packed:{},joinedOther:{},sheet:null,unread:true,people:false,inviteDone:false,accepted:false,mg:'Upcoming',q:'',imhere:false,flip:false,
  ob:{sports:[],vibe:null,times:[],anyTime:false,campus:'University of Washington',home:null,min:null,locOn:false,newSp:{},moved:false,ask:''},after:{again:true,food:false,keep:true,ig:false},code:'',ff:false,hold:{},buddy:null,crewAdd:{},shareLoc:false,bus:false,poll:{v:[['priya','leo'],['kenji'],[]],mine:null,locked:false},planTmp:{sp:null,t:[]},chats:null,readc:{},pwTmp:null,typing:null,draft:'',ri:{},soon:null,checkin:null,checked:{},pair:{},pairTmp:{mode:null,who:null,link:false},shufDone:null};
 let S=JSON.parse(JSON.stringify(START));
 const view=document.getElementById('view');
@@ -1050,12 +1050,14 @@ function fcard(){const g=G.climb,st=S.story;let right,l1='Hosted by Maya',l2,l2c
  if(st===1){right=`<span class="pill k">2 spots left</span>`;l2='Tiana and Avishkar are new too';foot=`<span class="bds">${bd('free','Free','check')}${bd(g.gear[0],g.gear[2],g.gear[1])}</span>${btn('p','M','Join game','join','climb')}`}
  if(st===2){right=`<span class="pill gr">${ic('check',13,2.4)}Going</span>`;l2='Meets you at court 4';l2c='';foot=`<span class="k15">Tuesday 7 PM</span><button class="btn t M" data-a="open" data-v="climb"><span>View game</span>${ic('chevR',16)}</button>`}
  if(st===3){right=`<span class="pill co">Starts in 40 min</span>`;l2='At court 4';l2c='';foot=btn('p','L',"I'm here",'go','gameday','hand','w')}
- if(st===3&&S.imhere){right=`<span class="pill gr">${ic('check',13,2.4)}Checked in</span>`;ids=['priya','leo','kenji'];l1='Your team: Blue';l2=`<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:4px;background:${BLUE}"></i>Team Blue · Court 4</span>`;foot=`<div style="display:grid;gap:8px;width:100%">${btn('p','L','Continue your game','go','connect','','w')}${btn('s','L','Done with game','saveafter','','','w')}</div>`}
+ if(st===3&&S.imhere){right=`<span class="pill gr">${ic('check',13,2.4)}Checked in</span>`;ids=['priya','leo','kenji'];l1='Your team: Blue';l2=`<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:4px;background:${BLUE}"></i>Team Blue · Court 4</span>`;foot=playBtns('climb','L')}
  if(st===4){right=S.again?`<span class="pill gr">${ic('check',13,2.4)}Going</span>`:`<span class="pill k">2 spots left</span>`;ids=['priya','leo','maya'];l1='Next Tuesday, 7 PM';l2='Tiana and Avishkar are going again';foot=`<span class="k15">Every Tuesday</span>${S.again?bd('free',"You're in",'check'):btn('p','M','Join again','join','climb')}`}
  return `<div class="card fc tap event-card" data-a="open" data-v="climb"><div class="cov" style="background:#FF7A59">${eventPhoto(g)}${right}</div><div class="fb">${eventMeta(g)}<div class="socr">${stk(ids,36,'maya')}<div style="flex:1;min-width:0">${st===4?'':`<div class="s15">${l1==='Hosted by Maya'?'Hosted by <strong>Maya</strong>':l1}</div>`}<div class="cap ${l2c}" style="font-size:13px">${l2}</div></div></div><div class="foot">${foot}</div>${st===4?`<div class="event-footnote">${l1}</div>`:''} </div></div>`}
-function liveCard(g,w){const ls=S.lives[g.id],h=P[g.host];const pillb=(t,i)=>`<span class="btn M ok">${ic(i,18)}<span>${t}</span></span>`;
- const a=ls==='joined'?`<div class="grid2">${pillb("You're in",'check')}${btn('s','M','Directions','sheet','dir:'+g.id,'nav')}</div>`:btn('p','M','Join now','join',g.id,'','w');
- return `<div class="card tap" style="padding:14px;${w?'width:'+w+'px;flex:none;scroll-snap-align:start':''}" data-a="open" data-v="${g.id}"><div style="display:flex;gap:14px;align-items:flex-start">${tile(g)}<div style="flex:1;min-width:0">${bd('live','Live · 10 min in')}<div class="s16" style="margin-top:6px">${g.t}</div><div class="cap" style="font-size:14px;line-height:20px"><b style="font-weight:500;color:#3A404B">${mi(g.dist)}</b> · ${g.place}</div><div class="cap">${h.f} hosts · ${g.spots} spots left</div></div></div><div style="margin-top:14px">${a}</div></div>`}
+const checkedIn=id=>id==='climb'?(S.story===3&&S.imhere):!!S.checked[id];
+const playBtns=(id,sz)=>`<div style="display:grid;gap:8px;width:100%">${btn('p',sz,'Continue your game','go',id==='climb'?'connect':'connect:'+id,'','w')}${btn('s',sz,'Done with game',id==='climb'?'saveafter':'donegame',id,'','w')}</div>`;
+function liveCard(g,w){const ls=S.lives[g.id],h=P[g.host];
+ const a=checkedIn(g.id)?playBtns(g.id,'M'):ls==='joined'?`<div class="grid2">${btn('p','M',"I'm here",'liveci',g.id,'hand')}${btn('s','M','Directions','sheet','dir:'+g.id,'nav')}</div>`:btn('p','M','Join now','join',g.id,'','w');
+ return `<div class="card tap" style="padding:14px;${w?'width:'+w+'px;flex:none;scroll-snap-align:start':''}" data-a="open" data-v="${g.id}"><div style="display:flex;gap:14px;align-items:flex-start">${tile(g)}<div style="flex:1;min-width:0">${bd('live','Live · 10 min in')}${checkedIn(g.id)?' '+bd('free','Checked in','check'):''}<div class="s16" style="margin-top:6px">${g.t}</div><div class="cap" style="font-size:14px;line-height:20px"><b style="font-weight:500;color:#3A404B">${mi(g.dist)}</b> · ${g.place}</div><div class="cap">${h.f} hosts · ${g.spots} spots left</div></div></div><div style="margin-top:14px">${a}</div></div>`}
 function mcard(g){const h=P[g.host],urg=g.tags.includes('beginner')?`<span class="pill" style="top:10px;right:10px;height:24px;font-size:11px;background:#E8EEFF;color:#2747A8">${Math.min(2,g.spots)} first-timer spots</span>`:g.spots<=2?`<span class="pill k" style="top:10px;right:10px;height:24px;font-size:11px">${g.spots} spots left</span>`:'';
  return `<div class="card mc tap event-card" data-a="open" data-v="${g.id}"><div class="cov">${eventPhoto(g)}${gstate(g)==='going'?`<span class="pill gr">${ic('check',13)}Going</span>`:`<span class="pill k">${g.spots} spots left</span>`}</div><div class="fb">${eventMeta(g)}<div class="socr">${stk([...new Set([g.host,...g.going])].slice(0,3),27)}<div style="flex:1"><div class="s15">Hosted by <strong>${h.f}</strong></div><div class="cap">${g.tags.includes('beginner')?'First-timers welcome':g.n+' people going'}</div></div></div><div class="foot"><span class="bds">${eventTags(g)}</span>${gstate(g)==='going'?btn('p','M','View game','open',g.id):btn('p','M','Join game','join',g.id)}</div></div></div>`}
 const car=(items)=>`<div class="car">${items.join('')}</div>`;
@@ -1065,8 +1067,8 @@ const NEWSP=[['Pickleball','picklebeg','Paddles on Rosa. The easiest sport to pi
 function tryNew(){const n=NEWSP.find(x=>!S.ob.sports.includes(x[0])&&!stampDone(x[0]));if(!n)return '';const g=G[n[1]];return `<div class="h20 sec">Try something new</div><div class="card tap" style="padding:16px" data-a="open" data-v="${g.id}"><div style="display:flex;gap:14px;align-items:center">${tile(g)}<div style="flex:1;min-width:0"><div class="s15">You haven't tried ${n[0].toLowerCase()}</div><div class="cap">${n[2]}</div></div>${ic('chevR',18)}</div><div class="nxl" style="margin-top:12px;min-height:0;padding-top:12px">${ic('pin',16)}<span><b>${g.t}</b> · ${g.day} ${g.time} · new passport badge</span></div></div>`}
 function soonCard(g){const h=P[g.host],done=S.checked[g.id],r=done?pairResult(g):null;
  return `<div class="card tap" style="padding:14px" data-a="open" data-v="${g.id}"><div style="display:flex;gap:14px;align-items:center">${tile(g)}<div style="flex:1;min-width:0"><div class="s16">${g.t}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.f} hosts · ${g.place}</div></div><span class="pill co" style="position:static">${done?'Checked in':'Starts in 40 min'}</span></div>
- ${done?`<div class="pres">${r.k==='teams'?`<span class="tdot" style="background:${r.team[1]}"></span>`:av(r.who,32)}<div style="flex:1;min-width:0"><div class="s15">${r.title}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.sub}</div></div></div>`:`<div style="margin-top:14px">${btn('p','L',"I'm here",'checkin',g.id,'hand','w')}</div>`}</div>`}
-function scrPlay(){const st=S.story,o=S.ob,inv=S.accepted&&S.joinedOther.run,all=pubG().filter(g=>chipOk(g.sp)&&inRange(g)&&!(inv&&g.id==='run'));
+ ${done?`<div class="pres">${r.k==='teams'?`<span class="tdot" style="background:${r.team[1]}"></span>`:av(r.who,32)}<div style="flex:1;min-width:0"><div class="s15">${r.title}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.sub}</div></div></div><div style="margin-top:14px">${playBtns(g.id,'M')}</div>`:`<div style="margin-top:14px">${btn('p','L',"I'm here",'checkin',g.id,'hand','w')}</div>`}</div>`}
+function scrPlay(){const st=S.story,o=S.ob,inv=S.accepted&&S.joinedOther.run,all=pubG().filter(g=>!S.finished[g.id]&&chipOk(g.sp)&&inRange(g)&&!(inv&&g.id==='run'));
  const showF=chipOk('Basketball')&&inRange(G.climb);
  const live=(st===1||st===4)?all.filter(g=>g.live):[];
  const tonight=all.filter(g=>g.day==='Tonight');
@@ -1154,7 +1156,8 @@ function scrGame(id){const g=G[id],h=P[g.host],st=gstate(g),c=SP[g.sp].c;
  const urg=g.live?bd('live','Live · 10 min in'):`<span class="bd" style="background:#1F2430;color:#fff">${g.spots} spots left</span>`;
  let foot;
  if(st==='open')foot=`<div class="cap" style="text-align:center;margin-bottom:10px">${g.spots} spots left · ${g.price?'$'+g.price+' at the court':'free to cancel'}</div>${btn('p','L',g.live?'Join now':'Join game','join',id,'','w')}`;
- if(st==='going')foot=`<div class="cap" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;color:#1F7A4D;font-weight:600">${ic('check',14,2.4)}<span>You're going · <span style="font-weight:400;color:#5B6270">${h.f} knows you're coming</span></span></div>${g.live?btn('s','L','Directions','sheet','dir:'+id,'nav','w'):(id==='climb'&&S.story===3)?btn('p','L',"I'm here",'go','gameday','hand','w'):(S.soon===id&&!S.checked[id])?btn('p','L',"I'm here",'checkin',id,'hand','w'):btn('s','L','Add to calendar','toast','Added to your calendar','calAdd','w')}`;
+ if(st==='going')foot=`<div class="cap" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;color:#1F7A4D;font-weight:600">${ic('check',14,2.4)}<span>You're going · <span style="font-weight:400;color:#5B6270">${h.f} knows you're coming</span></span></div>${g.live?btn('p','L',"I'm here",'liveci',id,'hand','w'):(id==='climb'&&S.story===3)?btn('p','L',"I'm here",'go','gameday','hand','w'):(S.soon===id&&!S.checked[id])?btn('p','L',"I'm here",'checkin',id,'hand','w'):btn('s','L','Add to calendar','toast','Added to your calendar','calAdd','w')}`;
+ if(st==='going'&&checkedIn(id))foot=playBtns(id,'L');
  const sec=(t,r='')=>`<div class="row-b sec"><span class="h20">${t}</span>${r}</div>`;
  return {sb:'clear',html:`<div class="gcov" style="background:${c}">${eventPhoto(g)}</div><div class="gtop">${backB()}${ibtn('more','sheet','safety')}</div>
  <div style="margin-top:20px" class="bds"><span class="bd neu">${ic(SP[g.sp].ic,13)}${g.sp}</span>${g.vibe==='competitive'?bd('neu','Competitive','flame'):''}${urg}</div>
@@ -1181,21 +1184,26 @@ function scrLock(){return {full:1,sb:'white',html:`<div class="lock"><div style=
  <button class="la" data-a="go" data-v="gameday"><span class="tile" style="width:44px;height:44px;border-radius:12px;background:#FF7A59">${pattern('Climbing',44,44)}</span><div style="flex:1"><div class="cap" style="font-size:12px">Huddle</div><div class="s15">Pickup Basketball in 40 min</div><div class="cap">Maya · court 4</div></div><span class="btn p S">I'm here</span></button>
  <div style="position:absolute;left:44px;right:44px;bottom:48px;display:flex;justify-content:space-between"><span class="ibtn" style="width:50px;height:50px;border-radius:25px;background:rgba(0,0,0,.25);border:0;color:#fff">${ic('torch',22)}</span><span class="ibtn" style="width:50px;height:50px;border-radius:25px;background:rgba(0,0,0,.25);border:0;color:#fff">${ic('camera',22)}</span></div>
  <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#fff"></div><div class="cap" style="position:absolute;top:calc(var(--top) + 6px);right:16px;color:#fff;font-size:12px">Demo: lock screen</div></div>`}}
-function scrGameday(){S.imhere=true;
- const isNew=p=>p==='stella'?S.ob.newSp.Basketball!=='before':!!P[p].nw;
- const mates=['stella','priya','leo','kenji'];
- return {html:`${topbar(closeB(),bd('live','Starts in 10 min'))}<div class="chk" style="padding-top:12px">
+function mates(g){const r=pairResult(g),u=a=>[...new Set(a)];
+ return r.k==='teams'?u([r.who,...g.going]).slice(0,3):r.k==='pods'?u([g.host,r.who]):[r.who]}
+function teamCard(color,title,sub,ids,isNew){return `<div class="card" style="margin-top:20px;overflow:hidden"><div style="background:${color};color:#fff;text-align:center;padding:16px"><div style="font-size:20px;line-height:26px;font-weight:700">${title}</div><div style="font-size:13px;opacity:.85">${sub}</div></div>
+ <div style="padding:4px 16px">${ids.map(p=>`<div class="brow" style="align-items:center">${av(p,40)}<div style="flex:1" class="s15">${p==='stella'?'You':P[p].f}</div>${isNew(p)?bd('soc','New here'):''}</div>`).join('')}</div></div>`}
+function scrGameday(id='climb'){const g=G[id],climb=id==='climb',r=climb?null:pairResult(g);
+ if(climb)S.imhere=true;else S.checked[id]=true;
+ const isNew=p=>p==='stella'?(climb?S.ob.newSp.Basketball!=='before':S.ob.newSp[g.sp]==='new'):!!P[p].nw;
+ return {html:`${topbar(closeB(),bd('live',g.live?'Live · 10 min in':'Starts in 10 min'))}<div class="chk" style="padding-top:12px">
  <div class="chkc" style="width:84px;height:84px;border-radius:42px">${ic('check',34,2.4)}</div>
  <div class="h30" style="margin-top:24px">You're checked in</div>
- <div class="sub" style="margin:6px auto 0;max-width:280px">Maya got a ping that you're here.</div></div>
- <div class="card" style="margin-top:20px;overflow:hidden"><div style="background:${BLUE};color:#fff;text-align:center;padding:16px"><div style="font-size:20px;line-height:26px;font-weight:700">You're in Team Blue</div><div style="font-size:13px;opacity:.85">Court 4</div></div>
- <div style="padding:4px 16px">${mates.map(p=>`<div class="brow" style="align-items:center">${av(p,40)}<div style="flex:1" class="s15">${p==='stella'?'You':P[p].f}</div>${isNew(p)?bd('soc','New here'):''}</div>`).join('')}</div></div>`,
- foot:btn('p','L','Play the game','go','connect','','w')}}
+ <div class="sub" style="margin:6px auto 0;max-width:280px">${P[g.host].f} got a ping that you're here.</div></div>
+ ${climb?teamCard(BLUE,"You're in Team Blue",'Court 4',['stella',...TEAM],isNew):teamCard(r.team?r.team[1]:BLUE,r.title,r.sub,['stella',...mates(g)],isNew)}`,
+ foot:btn('p','L','Play the game','go',climb?'connect':'connect:'+id,'','w')}}
 const TEAM=['priya','leo','kenji'];
-function scrConnect(){const n=TEAM.filter(p=>S.conn[p]).length;
- return {html:`${topbar(closeB(),bd('neu','Team Blue · Court 4').replace('class=','style="background:#2563EB;color:#fff" class='))}<div class="h30">Connect with your teammates</div>${n?`<div class="sub" style="margin-top:8px">${n} of ${TEAM.length} connected. Find them in Crew.</div>`:''}
- <div class="card" style="padding:4px 16px;margin-top:20px">${TEAM.map(p=>`<div class="brow" style="align-items:center;min-height:76px">${av(p,48)}<div style="flex:1;min-width:0"><div class="s16">${P[p].f}</div><div class="cap">${S.conn[p]?'Connected':P[p].nw?'New here':'On your team'}</div></div>${S.conn[p]?btn('s','S','Message','go','chat:'+p,'chat'):btn('p','S','Connect','tapconn',p)}</div>`).join('')}</div>`,
- foot:btn('p','L','Done playing the game','saveafter','','','w')}}
+function scrConnect(id='climb'){const g=G[id],climb=id==='climb',r=climb?null:pairResult(g),team=climb?TEAM:mates(g),n=team.filter(p=>S.conn[p]).length;
+ const tag=climb?'Team Blue · Court 4':r.k==='teams'?'Team '+r.team[0]:r.k==='pairs'?'Court 1':r.k==='rot'?'Court 2':'Easy pod';
+ const who=team.length>1?'teammates':'partner';
+ return {html:`${topbar(closeB(),bd('neu',tag).replace('class=',`style="background:${r&&r.team?r.team[1]:'#2563EB'};color:#fff" class=`))}<div class="h30">Connect with your ${who}</div>${n?`<div class="sub" style="margin-top:8px">${n} of ${team.length} connected. Find them in Crew.</div>`:''}
+ <div class="card" style="padding:4px 16px;margin-top:20px">${team.map(p=>`<div class="brow" style="align-items:center;min-height:76px">${av(p,48)}<div style="flex:1;min-width:0"><div class="s16">${P[p].f}</div><div class="cap">${S.conn[p]?'Connected':P[p].nw?'New here':'On your team'}</div></div>${S.conn[p]?btn('s','S','Message','go','chat:'+p,'chat'):btn('p','S','Connect','tapconn',p)}</div>`).join('')}</div>`,
+ foot:btn('p','L','Done playing the game',climb?'saveafter':'donegame',id,'','w')}}
 
 /* ---------- tabs ---------- */
 function past(){return `<div class="card" style="padding:16px"><div class="row-b"><div class="t22">Pickup Basketball</div>${tile(G.climb,40)}</div><div class="meta"><b>Last Tuesday</b> · Interbay</div><div class="socr">${stk(['priya','leo','kenji','ana'],36)}<span class="cap">Played with 4 people</span></div><div class="foot"><span class="k15">Every Tuesday</span>${S.again?bd('free',"You're in",'check'):btn('p','M','Play again','join','climb','rotate')}</div></div>`}
@@ -1403,7 +1411,7 @@ function doJoin(id){const g=G[id];
 function act(a,v,el){
  switch(a){
  case 'go':if(v==='gameday'&&S.story<3)S.story=3;if(v==='lock')S.story=3;go(v);break;
- case 'liveci':S.sheet=null;go('gameday');break;
+ case 'liveci':S.sheet=null;go('gameday:'+v);break;
  case 'back':back();break;
  case 'home':setTab('play');break;
  case 'tab':setTab(v);break;
@@ -1436,7 +1444,7 @@ function act(a,v,el){
  case 'chip':S.chip=v;S.sheet=null;render();break;
  case 'notify':S.notify=!S.notify;render();if(S.notify)toast("We'll ping you when one opens.",'bell');break;
  case 'hostgame':S.sheet='host';render();break;
- case 'join':if(S.story===3&&S.imhere&&v!=='climb'){toast("You're still in a game. Finish it first.",'timer');break}S.pending=v;S.pairTmp={mode:null,who:null,link:false};S.sheet=S.promise?'pair:'+v:'promise';render();break;
+ case 'join':if([...Object.keys(S.checked),'climb'].some(k=>k!==v&&checkedIn(k))){toast("You're still in a game. Finish it first.",'timer');break}delete S.finished[v];S.pending=v;S.pairTmp={mode:null,who:null,link:false};S.sheet=S.promise?'pair:'+v:'promise';render();break;
  case 'pmode':S.pairTmp.mode=v;render();break;
  case 'pwho':S.pairTmp.who=S.pairTmp.who===v?null:v;render();break;
  case 'plink':S.pairTmp.link=true;render();toast(v==='copy'?'Link copied':v==='QR code'?'QR code ready. Let them scan it.':'Opening '+v,v==='QR code'?'qr':'check');break;
@@ -1450,10 +1458,11 @@ function act(a,v,el){
  case 'checkin':S.checkin=v;S.sheet='shuf:'+v;render();break;
  case 'shufok':if(S.checkin===v)S.checked[v]=true;S.sheet=null;render();break;
  case 'promise':S.promise=true;S.sheet='pair:'+S.pending;render();break;
- case 'leave':S.sheet=null;if(S.soon===v)S.soon=null;if(v==='plan'){S.poll.locked=false;S.poll.mine=null}if(v==='climb'){S.story=1;S.again=false}else if(G[v].live)delete S.lives[v];else delete S.joinedOther[v];render();toast('You left the game. Your spot is open again.');break;
+ case 'leave':S.sheet=null;delete S.checked[v];if(S.soon===v)S.soon=null;if(v==='plan'){S.poll.locked=false;S.poll.mine=null}if(v==='climb'){S.story=1;S.again=false}else if(G[v].live)delete S.lives[v];else delete S.joinedOther[v];render();toast('You left the game. Your spot is open again.');break;
  case 'notif':S.unread=false;if(!v)break;{const [k,x]=v.split(':');if(k==='lock')act('go','lock');else if(k==='tab')setTab(x);else if(k==='open')go('game:'+x)}break;
- case 'tapconn':{S.conn[v]=true;S.people=true;S.chats=S.chats||{};S.chats[v]=[{s:1,t:`You and ${P[v].f} connected at Pickup Basketball`}];render();toast(`Connected with ${P[v].f}`,'check');break}
+ case 'tapconn':{S.conn[v]=true;S.people=true;S.chats=S.chats||{};S.chats[v]=[{s:1,t:`You and ${P[v].f} connected at ${G[S.sc.split(':')[1]||'climb'].t}`}];render();toast(`Connected with ${P[v].f}`,'check');break}
  case 'imhere':if(S.imhere)break;S.imhere=true;render();break;
+ case 'donegame':S.finished[v]=true;delete S.checked[v];delete S.lives[v];delete S.joinedOther[v];delete S.pair[v];if(S.soon===v)S.soon=null;S.checkin=null;setTab('play');toast('Nice game!');break;
  case 'saveafter':S.story=4;S.people=true;S.again=false;S.unread=true;S.mg='Upcoming';setTab('play');toast('Nice first game!');break;
  case 'hold':S.hold[v]=!S.hold[v];render();if(S.hold[v])toast(`Your ${G[v].rec.replace('Every ','')} spot is held every week`,'repeat');break;
  case 'buddy':S.buddy=v;render();if(v==='yes')toast('Maya will tell Rahul to look for you','hand');break;
